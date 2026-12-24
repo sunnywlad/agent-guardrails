@@ -1,0 +1,20 @@
+[project]
+name = "agent-guardrails"
+version = "0.1.0"
+description = "Five small command-line guardrails for coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.scripts]
+read-gate = "agent_guardrails.read_gate:cli"
+commit-proof = "agent_guardrails.commit_proof:cli"
+quiet-tests = "agent_guardrails.quiet_tests:cli"
+wait-stable = "agent_guardrails.wait_stable:cli"
+wait-for-log = "agent_guardrails.wait_for_log:cli"
+
+[build-system]
+requires = ["uv_build>=0.9,<1"]
+build-backend = "uv_build"

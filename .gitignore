@@ -1,0 +1,4 @@
+__pycache__/
+/dist/
+# Extra personal patterns for scripts/check_public.py, one per line.
+/.check_public.local
