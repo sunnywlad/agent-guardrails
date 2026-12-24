@@ -1,7 +1,7 @@
 [project]
 name = "agent-guardrails"
 version = "0.1.0"
-description = "Five small command-line guardrails for coding agents"
+description = "Six small command-line guardrails for coding agents"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
@@ -14,6 +14,7 @@ commit-proof = "agent_guardrails.commit_proof:cli"
 quiet-tests = "agent_guardrails.quiet_tests:cli"
 wait-stable = "agent_guardrails.wait_stable:cli"
 wait-for-log = "agent_guardrails.wait_for_log:cli"
+session-digest = "agent_guardrails.session_digest:cli"
 
 [build-system]
 requires = ["uv_build>=0.9,<1"]

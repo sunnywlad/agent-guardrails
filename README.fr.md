@@ -1,6 +1,6 @@
 # agent-guardrails
 
-Cinq petits outils en ligne de commande pour travailler avec des agents de code. Python 3.11 ou plus, bibliothèque standard seule. Détails, exemples et limites dans le [README anglais](README.md).
+Six petits outils en ligne de commande pour travailler avec des agents de code. Python 3.11 ou plus, bibliothèque standard seule. Détails, exemples et limites dans le [README anglais](README.md).
 
 | Commande | Rôle |
 |---|---|
@@ -9,6 +9,7 @@ Cinq petits outils en ligne de commande pour travailler avec des agents de code.
 | `quiet-tests` | Lance les tests et affiche quelques lignes au lieu de toute la sortie |
 | `wait-stable` | Attend que des fichiers existent et ne changent plus |
 | `wait-for-log` | Attend une ligne dans un journal qui grandit |
+| `session-digest` | Réduit une longue session Claude Code à ce qu'il faut pour la reprendre. La sortie peut contenir des secrets |
 
 Depuis un clone du dépôt :
 

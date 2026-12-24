@@ -1,6 +1,6 @@
 # agent-guardrails
 
-Five small command-line tools for working with coding agents. Python 3.11+, standard library only. [Français](README.fr.md)
+Six small command-line tools for working with coding agents. Python 3.11+, standard library only. [Français](README.fr.md)
 
 | Command | What it does |
 |---|---|
@@ -9,6 +9,7 @@ Five small command-line tools for working with coding agents. Python 3.11+, stan
 | [`quiet-tests`](#quiet-tests) | Runs tests and prints a few lines instead of the whole output |
 | [`wait-stable`](#wait-stable) | Waits until files exist and stop changing |
 | [`wait-for-log`](#wait-for-log) | Waits for a line in a growing log |
+| [`session-digest`](#session-digest) | Reduces a long Claude Code session to what you need to resume it |
 
 ## Install
 
@@ -178,6 +179,35 @@ timed out: pattern not found
 ```
 
 **Limits.** The log is read from the start, so an old match counts. Only complete lines are matched. A rotated log is noticed only if the new file is shorter than what was already read.
+
+## session-digest
+
+**Problem.** A session has grown long. Starting fresh loses what was said and decided, and reopening it carries all the tool output along.
+
+```sh
+session-digest 0f3a9c
+```
+
+The argument is the session id, or its first characters. On an example session:
+
+```
+[2026-01-31T15:00] USER: Add a --dry-run flag to the deploy script.
+
+[2026-01-31T15:01] CHOICE: Print the commands, run nothing.
+
+[2026-01-31T15:02] CLAUDE: Done: --dry-run prints each command without running it.
+
+FILES CHANGED BY EDIT OR WRITE
+1 × deploy.sh
+```
+
+It reads `~/.claude/projects/*/<id>*.jsonl` and changes nothing. It keeps messages, text replies, answers to questions the agent asked you, and the files changed by `Edit` or `Write`. Tool calls, their results and subagent turns are dropped. A character count goes to stderr. `--since` keeps only what came after a UTC time.
+
+**Limits.**
+
+- **The output can contain anything the session contained, secrets included.** Read it before pasting it anywhere.
+- The session file format is not documented and can change with any Claude Code release, possibly dropping content without an error.
+- Files changed by shell commands are not listed.
 
 ## Development
 
