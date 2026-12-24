@@ -105,7 +105,6 @@ class WaitForLogTests(unittest.TestCase):
 
     def test_last_read_after_pid_disappears(self):
         self.log.write_text("ordinaire\n")
-        original = wait_for_log.lire if hasattr(guetter, "lire") else None
         real_kill = wait_for_log.os.kill
         calls = []
         def fake_kill(pid, sig):
