@@ -13,7 +13,7 @@ import sys
 PROJECTS = Path.home() / '.claude' / 'projects'
 REMINDER = re.compile(r'<system-reminder.*?</system-reminder[^>]*>', re.S)
 NOISE = ('<command-', '<local-command', '<task-notification', '[Request interrupted')
-CHOICE_TOOLS = ('AskUserQuestion', 'mcp__worksheet__show')
+CHOICE_TOOL = 'AskUserQuestion'
 
 
 def find(session_id, projects=PROJECTS):
@@ -51,14 +51,14 @@ def read(path, since=''):
                     if text and not text.startswith(NOISE):
                         exchanges.append((when[:16], 'USER' if entry['type'] == 'user' else 'CLAUDE', text))
                 elif kind == 'tool_use':
-                    if block.get('name') in CHOICE_TOOLS:
+                    if block.get('name') == CHOICE_TOOL:
                         questions.add(block.get('id'))
                     elif kept and block.get('name') in ('Edit', 'Write'):
                         name = (block.get('input') or {}).get('file_path')
                         files[name] = files.get(name, 0) + 1
                 elif kind == 'tool_result' and kept and block.get('tool_use_id') in questions:
                     choice = _text(block.get('content')).strip()
-                    if choice and choice != last_choice and not choice.startswith('Pane shows'):
+                    if choice and choice != last_choice:
                         exchanges.append((when[:16], 'CHOICE', choice))
                         last_choice = choice
     return exchanges, files

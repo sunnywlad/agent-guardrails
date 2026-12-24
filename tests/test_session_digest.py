@@ -30,13 +30,13 @@ class SessionDigestTests(unittest.TestCase):
             '{"type": "assistant", "mess')
         self.assertEqual([(a, t) for _, a, t in exchanges], [('USER', 'yes'), ('CLAUDE', 'Done.')])
 
-    def test_keeps_panel_choices_only_once(self):
+    def test_keeps_a_repeated_choice_only_once(self):
         def question(i):
-            return entry('assistant', [{'type': 'tool_use', 'name': 'mcp__worksheet__show', 'id': i, 'input': {}}])
+            return entry('assistant', [{'type': 'tool_use', 'name': 'AskUserQuestion', 'id': i, 'input': {}}])
         def answer(i, text):
             return entry('user', [{'type': 'tool_result', 'tool_use_id': i, 'content': [{'type': 'text', 'text': text}]}])
-        exchanges, _ = self.read(question('1'), answer('1', 'Pane shows 4 items.'), question('2'), answer('2', '{"a1":"yes"}'),
-                                 question('3'), answer('3', '{"a1":"yes"}'))
+        exchanges, _ = self.read(question('1'), answer('1', '{"a1":"yes"}'),
+                                 question('2'), answer('2', '{"a1":"yes"}'))
         self.assertEqual([(a, t) for _, a, t in exchanges], [('CHOICE', '{"a1":"yes"}')])
 
     def test_keeps_answer_to_a_question_asked_before_the_bound(self):
