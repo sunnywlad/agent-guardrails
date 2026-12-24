@@ -9,7 +9,7 @@ from pathlib import Path
 TOOL = Path(__file__).resolve().parents[1] / "src" / "agent_guardrails" / "quiet_tests.py"
 
 
-class TesterCLITests(unittest.TestCase):
+class QuietTestsCLITests(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory(prefix="quiet-tests-test-")
         self.addCleanup(self.temp.cleanup)

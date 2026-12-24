@@ -9,12 +9,12 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from agent_guardrails import wait_for_log as guetter
+from agent_guardrails import wait_for_log
 
-SCRIPT = Path(guetter.__file__).resolve()
+SCRIPT = Path(wait_for_log.__file__).resolve()
 
 
-class GuetterTests(unittest.TestCase):
+class WaitForLogTests(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -105,15 +105,15 @@ class GuetterTests(unittest.TestCase):
 
     def test_last_read_after_pid_disappears(self):
         self.log.write_text("ordinaire\n")
-        original = guetter.lire if hasattr(guetter, "lire") else None
-        real_kill = guetter.os.kill
+        original = wait_for_log.lire if hasattr(guetter, "lire") else None
+        real_kill = wait_for_log.os.kill
         calls = []
         def fake_kill(pid, sig):
             calls.append(pid)
             self.log.write_text("ordinaire\nFIN\n")
             raise ProcessLookupError()
-        with mock.patch.object(guetter.os, "kill", side_effect=fake_kill):
-            result = guetter.main(["--pattern", "FIN", "--pid", "123", "--timeout", "2",
+        with mock.patch.object(wait_for_log.os, "kill", side_effect=fake_kill):
+            result = wait_for_log.main(["--pattern", "FIN", "--pid", "123", "--timeout", "2",
                                    "--interval", "0.02", str(self.log)])
         self.assertEqual(result, 0)
         self.assertEqual(calls, [123])
