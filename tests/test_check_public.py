@@ -54,6 +54,15 @@ class CheckPublicTests(unittest.TestCase):
                 (self.repo / "note").write_text(text + "\n")
                 self.assert_refused(f"note:1: {kind}")
 
+    def test_noreply_address_and_declared_repository_may_name_the_account(self):
+        repository = "https://github.com/zzaccount/tool"
+        (self.repo / "pyproject.toml").write_text(f'[project]\nname = "tool"\nurls.Repository = "{repository}"\n')
+        (self.repo / "note").write_text(f"git clone {repository}\n1+zzaccount@users.noreply.github.com\n")
+        result = self.check()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        (self.repo / "note").write_text(f"{repository}-private\n")
+        self.assert_refused("note:1: user or account name")
+
     def test_local_pattern_file(self):
         (self.repo / ".gitignore").write_text(".check_public.local\n")
         (self.repo / ".check_public.local").write_text("secretproject\n")

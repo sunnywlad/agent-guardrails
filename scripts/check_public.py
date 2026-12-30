@@ -49,7 +49,20 @@ def personal_terms(root):
             for term in sorted(terms) if len(term) >= 3 and term.lower() not in GENERIC_USERS]
 
 
-def scan(label, text, terms, allowed_line):
+def public_repository(root):
+    """The address declared in pyproject.toml: it names the account on purpose."""
+    project = root / "pyproject.toml"
+    if not project.is_file():
+        return None
+    return tomllib.loads(project.read_text())["project"].get("urls", {}).get("Repository")
+
+
+def without_public_identity(line, repository):
+    line = EMAIL.sub(lambda match: "" if ALLOWED_EMAIL.search(match.group()) else match.group(), line)
+    return re.sub(re.escape(repository) + r"(?![A-Za-z0-9_-])", "", line) if repository else line
+
+
+def scan(label, text, terms, allowed_line, repository=None):
     findings = []
     for number, line in enumerate(text.splitlines(), 1):
         if allowed_line and line.lstrip("+- ") == allowed_line:
@@ -59,7 +72,7 @@ def scan(label, text, terms, allowed_line):
             kinds.append("personal path")
         if any(not ALLOWED_EMAIL.search(address) for address in EMAIL.findall(line)):
             kinds.append("email address")
-        if any(term.search(line) for term in terms):
+        if any(term.search(without_public_identity(line, repository)) for term in terms):
             kinds.append("user or account name")
         findings += [f"{label}:{number}: {kind}" for kind in kinds]
     return findings
@@ -69,6 +82,7 @@ def check_content(root):
     listed = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z"],
                             capture_output=True, text=True, check=True).stdout
     terms = personal_terms(root)
+    repository = public_repository(root)
     license_file = root / "LICENSE"
     license_text = license_file.read_text() if license_file.is_file() else ""
     holder = re.search(r"^Copyright \(c\) .+$", license_text, re.M)
@@ -82,11 +96,11 @@ def check_content(root):
         if path.is_symlink():
             findings += scan(name, os.readlink(path), terms, None)
         elif path.is_file():
-            findings += scan(name, path.read_text(errors="replace"), terms, allowed_line)
+            findings += scan(name, path.read_text(errors="replace"), terms, allowed_line, repository)
     # Author names are meant to be public; addresses, messages and past contents are checked.
     history = output("git", "-C", str(root), "log", "--all", "-p", "--no-color", "--no-ext-diff",
                      "--no-textconv", "--format=commit %h%n%ae%n%ce%n%B")
-    findings += scan("git history", history, terms, allowed_line)
+    findings += scan("git history", history, terms, allowed_line, repository)
     return findings
 
 

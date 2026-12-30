@@ -8,6 +8,9 @@ license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
 
+[project.urls]
+Repository = "https://github.com/sunnywlad/agent-guardrails"
+
 [project.scripts]
 read-gate = "agent_guardrails.read_gate:cli"
 commit-proof = "agent_guardrails.commit_proof:cli"
