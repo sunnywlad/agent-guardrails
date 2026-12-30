@@ -1,6 +1,8 @@
 # agent-guardrails
 
-Six small command-line tools for working with coding agents. Python 3.11+, standard library only. [Français](README.fr.md)
+Six small command-line tools for developers who let a coding agent, such as Claude Code or Codex, work in their repositories. [Français](README.fr.md)
+
+Agents skip the rules file, claim that tests pass without saying on which commit, and fill their context with logs. Each tool here fixes one of these problems and works on its own. `read-gate` and `session-digest` are made for Claude Code; the other four work with any agent, or without one. Python 3.11+, standard library only.
 
 | Command | What it does |
 |---|---|
@@ -13,16 +15,16 @@ Six small command-line tools for working with coding agents. Python 3.11+, stand
 
 ## Install
 
-From a clone of this repository:
+Try one command without installing anything (needs [uv](https://docs.astral.sh/uv/)):
 
 ```sh
-uv tool install ./agent-guardrails
+uvx --from git+https://github.com/sunnywlad/agent-guardrails quiet-tests --help
 ```
 
-Or run one command without installing it:
+Install the six commands:
 
 ```sh
-uvx --from ./agent-guardrails quiet-tests --help
+uv tool install git+https://github.com/sunnywlad/agent-guardrails
 ```
 
 Developed and tested on Linux. macOS is untested. `read-gate` and `commit-proof` rely on POSIX calls and will not run on Windows.
