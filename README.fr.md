@@ -2,7 +2,7 @@
 
 Six petits outils en ligne de commande pour les développeurs qui laissent un agent de code, comme Claude Code ou Codex, travailler dans leurs dépôts.
 
-Un agent saute le fichier de règles, annonce des tests verts sans dire sur quel commit, et remplit son contexte de journaux. Chaque outil règle un de ces problèmes et s'emploie seul. Python 3.11 ou plus, bibliothèque standard seule. Détails, exemples et limites dans le [README anglais](README.md).
+Un agent saute le fichier de règles, annonce des tests verts sans dire sur quel commit, et remplit son contexte de journaux. Chaque outil règle un de ces problèmes et s'emploie seul. Python 3.11 ou plus, bibliothèque standard seule. Détails, exemples et limites dans [docs/tools.md](docs/tools.md), en anglais.
 
 | Commande | Rôle |
 |---|---|
